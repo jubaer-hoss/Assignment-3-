@@ -1,0 +1,52 @@
+Dataset: C:\Assignment_3\data\data.csv
+Rounds: 12 | Seeds: 1
+
+=== PHASE A: ZKP norm-bound proof (d=31, bound ||delta||_2 <= 2.048) ===
+case                                           verifier result             prove      verify    
+valid (norm 0.5)                               ACCEPTED                    494 ms     467 ms    
+valid (norm 2.0, near bound)                   ACCEPTED                    499 ms     484 ms    
+zero update                                    ACCEPTED                    472 ms     471 ms    
+out-of-bound (norm 10), honest prover          prover cannot build proof   -          -         
+out-of-bound (norm 10), forged range proof     REJECTED                    519 ms     320 ms    
+out-of-bound (norm 50), forged range proof     REJECTED                    501 ms     321 ms    
+valid proof, one response tampered             REJECTED                    505 ms     36 ms     
+valid proof, bit-commitment swapped            REJECTED                    506 ms     321 ms    
+proof size: 28.7 KB per update
+hiding check: commitments of identical update differ across proofs -> True
+aggregate opening check: honest sum -> True | substituted update -> False
+
+=== PHASE B: 1-out-of-8 Oblivious Transfer ===
+correctness (every index retrievable): True
+sender privacy: unselected items recovered by receiver = 0 of 56 attempts
+receiver privacy: for every candidate index i there is a b_i with B = g^b_i * A^i -> True
+                  mean parity of B for choice 0 / 7: 0.51 / 0.47 (sender cannot distinguish; ~0.5)
+OT cost: 19.27 ms / transfer, 496 bytes on the wire (N=8, 30-byte items)
+
+=== PHASE C: federated evaluation (5 clients, 12 rounds, 1 seeds, client 4 malicious in 'attack') ===
+scenario method   Acc     P-mac   R-mac   F1-mac  F1-wtd  P-wtd   | prove ms verif ms OT ms    OT bytes  | malRej    honFR  
+clean    plain    0.9561  0.9601  0.9500  0.9543  0.9559  0.9570  | 0        0        0.00     0         | 0%        0.0%   
+clean    zkp      0.9561  0.9601  0.9500  0.9543  0.9559  0.9570  | 505      470      0.00     0         | n/a       0.0%   
+clean    zkp_ot   0.9649  0.9671  0.9606  0.9636  0.9648  0.9653  | 507      470      12.55    1248      | n/a       0.0%   
+attack   plain    0.0526  0.0512  0.0575  0.0523  0.0494  0.0500  | 0        0        0.00     0         | 0%        0.0%   
+attack   zkp      0.9649  0.9718  0.9574  0.9633  0.9646  0.9669  | 553      431      0.00     0         | 100%      0.0%   
+attack   zkp_ot   0.9649  0.9718  0.9574  0.9633  0.9646  0.9669  | 553      430      12.59    1248      | 100%      0.0%   
+In-bound sign-flip updates that passed the ZKP (undetectable by a norm proof):  {'plain': 4, 'zkp': 4, 'zkp_ot': 4}
+\n=== MANUAL RESULT SUMMARY (measured values) ===
+Scenario  Method      Accuracy   Macro-F1   Reject %
+clean     plain         0.9561     0.9543        N/A
+clean     zkp           0.9561     0.9543        N/A
+clean     zkp_ot        0.9649     0.9636        N/A
+attack    plain         0.0526     0.0523       0.0%
+attack    zkp           0.9649     0.9633     100.0%
+attack    zkp_ot        0.9649     0.9633     100.0%
+
+Graphs saved in: c:\Assignment_3\graphs
+   c:\Assignment_3\graphs\accuracy_comparison.png
+   c:\Assignment_3\graphs\macro_f1_comparison.png
+   c:\Assignment_3\graphs\cryptographic_overhead.png
+   c:\Assignment_3\graphs\malicious_update_rejection.png
+
+Saved result file:
+  c:\Assignment_3\results.csv
+
+Full experiment saved : c:\Assignment_3\experiment_output.txt
